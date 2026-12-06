@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mike Moseley · Backend Developer</title>
+  <meta name="description" content="Mike Moseley, backend developer working in Go and PostgreSQL.">
+  <script>
+    // Apply a saved theme before the page paints, so there's no flash of the wrong one.
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+  </script>
+  <style>
+    /* Catppuccin Mocha (default) */
+    :root {
+      color-scheme: dark;
+      --bg: #1e1e2e;        /* base */
+      --bg-1: #313244;      /* surface0 */
+      --bg-2: #45475a;      /* surface1 */
+      --dim: #9399b2;       /* overlay2 */
+      --fg: #bac2de;        /* subtext1 */
+      --fg-bright: #cdd6f4; /* text */
+      --accent: #89b4fa;    /* blue */
+      --tagline: #9399b2;   /* overlay2 */
+    }
+
+    /* Catppuccin Latte: chosen with the toggle... */
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #eff1f5;        /* base */
+      --bg-1: #e6e9ef;      /* mantle */
+      --bg-2: #ccd0da;      /* surface0 */
+      --dim: #6c6f85;       /* subtext0 */
+      --fg: #5c5f77;        /* subtext1 */
+      --fg-bright: #4c4f69; /* text */
+      --accent: #1e66f5;    /* blue */
+      --tagline: #7c7f93;   /* overlay2 */
+    }
+
+    /* ...or picked up from the visitor's OS setting if they haven't chosen */
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        --bg: #eff1f5;
+        --bg-1: #e6e9ef;
+        --bg-2: #ccd0da;
+        --dim: #6c6f85;
+        --fg: #5c5f77;
+        --fg-bright: #4c4f69;
+        --accent: #1e66f5;
+        --tagline: #7c7f93;
+      }
+    }
+
+    #theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-1);
+      color: var(--fg);
+      border: 1px solid var(--bg-2);
+      border-radius: 4px;
+      padding: 0.35rem 0.75rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    #theme-toggle:hover, #theme-toggle:focus-visible { border-color: var(--accent); }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 1.05rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    h1, h2, h3 { color: var(--fg-bright); line-height: 1.2; }
+    h1 { font-size: 2.2rem; margin: 0 0 0.25rem; }
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin: 3rem 0 1rem;
+    }
+    h3 { font-size: 1.15rem; margin: 0 0 0.25rem; }
+
+    .tagline { color: var(--tagline); margin: 0 0 1.5rem; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; list-style: none; }
+
+    .project {
+      background: var(--bg-1);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .project p { margin: 0.25rem 0 0; }
+    .stack { color: var(--dim); font-size: 0.9rem; }
+
+    code {
+      font-family: ui-monospace, "JetBrains Mono", monospace;
+      background: var(--bg-2);
+      padding: 0.1em 0.3em;
+      border-radius: 3px;
+    }
+
+    footer { color: var(--dim); font-size: 0.85rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">Light mode</button>
+  <main>
+    <header>
+      <h1>Mike Moseley</h1>
+      <p class="tagline">Backend developer · Go &amp; PostgreSQL · Roanoke, VA</p>
+      <ul class="links">
+        <li><a href="https://github.com/mike-moseley">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/mike-moseley-990427407">LinkedIn</a></li>
+        <li><a href="mailto:mike.moseley@tuta.io">mike.moseley@tuta.io</a></li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p>I build backend systems in Go: servers, APIs, and the databases behind them.
+        I started programming as a kid modding games like Angband, and came back to it
+        through a Dactyl keyboard firmware project that sent me looking for real fundamentals.</p>
+      <p>I'm open to remote or Roanoke-area roles.</p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <article class="project">
+        <h3><a href="https://github.com/mike-moseley/Redoubt">Redoubt</a></h3>
+        <div class="stack">Go · PostgreSQL · TCP</div>
+        <p>An authoritative multiplayer game server with a 150&nbsp;ms tick loop.
+          One goroutine owns the world state and clients talk to it over channels, so there's no locking.
+          Accounts live in PostgreSQL with goose migrations and sqlc.</p>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/mike-moseley/miSHa">miSHa</a></h3>
+        <div class="stack">C</div>
+        <p>A POSIX-style Unix shell with separate, unit-tested lexer, parser, and executor stages,
+          built on my own allocator and data structure libraries.</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>© 2026 Mike Moseley</p>
+    </footer>
+  </main>
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const currentTheme = () =>
+      root.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+
+    // The button names the theme you'd switch to.
+    const label = () => {
+      toggle.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+    };
+
+    toggle.addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      localStorage.setItem("theme", next);
+      label();
+    });
+
+    label();
+  </script>
+</body>
+</html>
