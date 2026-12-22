@@ -107,7 +107,7 @@
       padding: 1rem 1.25rem;
       margin-bottom: 1rem;
     }
-    .project p { margin: 0.25rem 0 0; }
+    .project p { margin: 0.5rem 0 0; }
     .stack { color: var(--dim); font-size: 0.9rem; }
 
     code {
@@ -135,10 +135,11 @@
 
     <section>
       <h2>About</h2>
-      <p>I build backend systems in Go: servers, APIs, and the databases behind them.
-        I started programming as a kid modding games like Angband, and came back to it
-        through a Dactyl keyboard firmware project that sent me looking for real fundamentals.</p>
-      <p>I'm open to remote or Roanoke-area roles.</p>
+      <p>I'm finishing a math degree at UNC Greensboro (expected 2027) and looking for my first software job.
+        Most of what I write is Go and PostgreSQL, with some C.</p>
+      <p>I got into programming as a kid by modding games. I picked it back up when I built a keyboard
+        and wanted to write my own firmware for it.</p>
+      <p>I'm open to internships and junior software, SQL, or data roles, remote or near Roanoke, VA.</p>
     </section>
 
     <section>
@@ -146,18 +147,29 @@
 
       <article class="project">
         <h3><a href="https://github.com/mike-moseley/Redoubt">Redoubt</a></h3>
-        <div class="stack">Go · PostgreSQL · TCP</div>
-        <p>An authoritative multiplayer game server with a 150&nbsp;ms tick loop.
-          One goroutine owns the world state and clients talk to it over channels, so there's no locking.
-          Accounts live in PostgreSQL with goose migrations and sqlc.</p>
+        <div class="stack">Go · PostgreSQL · HTTP · TCP</div>
+        <p>A multiplayer game server with a separate accounts service.
+          One goroutine owns the world state and every client talks to it over channels, so there's no locking.</p>
+        <p>The <a href="https://github.com/mike-moseley/Redoubt/blob/main/docs/api.md">accounts API</a>
+          handles signup and login with bcrypt and JWTs, and is tested against a real PostgreSQL database on every push.</p>
+        <p>I also cut the <a href="https://github.com/mike-moseley/Redoubt/blob/main/docs/database.md#leaderboard-performance-00005--00007">leaderboard query</a>
+          from 241&nbsp;ms to 0.08&nbsp;ms on 500,000 rows.</p>
       </article>
 
       <article class="project">
         <h3><a href="https://github.com/mike-moseley/miSHa">miSHa</a></h3>
         <div class="stack">C</div>
         <p>A POSIX-style Unix shell with separate, unit-tested lexer, parser, and executor stages,
-          built on my own allocator and data structure libraries.</p>
+          built on my own <a href="https://github.com/mike-moseley/my-alloc">allocator</a> and
+          <a href="https://github.com/mike-moseley/c-data-structures">data structure</a> libraries.</p>
       </article>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <p>B.A. Mathematics, UNC Greensboro, expected 2027<br>
+        Associate in Science, Guilford Technical Community College<br>
+        Boot.dev Back-end Developer Path, completed</p>
     </section>
 
     <footer>
